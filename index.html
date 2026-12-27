@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOXTYPE · 理解引擎测试记录 01</title>
+<meta name="description" content="同一句话，放在不同的对话里，回应会如何变化？查看 VOXTYPE 的本地模型测试、声学测量和已知失败。">
+<meta property="og:title" content="VOXTYPE · 理解引擎测试记录 01"><meta property="og:description" content="中文回应、上下文对照与 84 段真人表演录音。包含方法与局限。"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#182e30;font:16px/1.8 system-ui,"Microsoft Yahei",sans-serif}main{width:min(880px,90vw);margin:auto;padding:36px 0 70px}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:16px;letter-spacing:.12em}header b{letter-spacing:.21em}small,footer,summary{font-size:14px;color:#45615e}h1,h2,blockquote{font-family:Georgia,"Songti SC",SimSun,serif}h1{font-size:clamp(32px,5.7vw,56px);line-height:1.3;margin:40px 0 12px}h2{margin:0 0 14px;font-size:26px}p{margin:8px 0 16px}section{border-top:1px solid #a7b6af;padding:25px 0;margin-top:22px}button{border:1px solid #9ab2a9;border-radius:6px;background:transparent;color:inherit;cursor:pointer;font:inherit;padding:6px 14px;margin:3px 6px 4px 0}button[aria-pressed=true]{background:#164c48;color:white}article{margin-top:15px;padding:22px;background:#fffef9;border-left:4px solid #347065}blockquote{font-size:21px;margin:0 0 16px}article p:last-child{margin-bottom:0}.number{color:#a0472c;letter-spacing:.08em;font:600 14px/2 monospace}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}th,td{padding:7px 4px;border-bottom:1px solid #d3dbd4}td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}summary{cursor:pointer}a{color:#16584e}footer{border-top:2px solid;padding-top:20px}summary:focus-visible,button:focus-visible{outline:3px solid #b95a39}@media(max-width:550px){main{padding-top:20px}header{gap:4px}article{padding:16px}table{font-size:13px}button{font-size:14px}blockquote{font-size:19px}h2{font-size:23px}}
+</style></head><body><main><header><b>VOXTYPE</b><small>理解引擎　/　研究记录 01</small></header>
+<h1>说完以后，听懂了多少？</h1>
+<p>这里可以回看本地模型的实际输出。语音和求助原始资料留在本机。页面不采集声音，不发送输入，也不提供在线咨询。</p>
+<section><div class="number">01　/　回应</div><h2>读一句话，也读前一句</h2>
+<p>前三条的最后一句完全相同。切换记录，比较回应是否接住了前文。以下输入是自编测试，模型输出未润色。</p>
+<div id="choices"></div><article aria-live="polite" id="view"></article></section>
+<section><div class="number">02　/　声学</div><h2>同一句话的六种读法</h2>
+<p>CASIA 普通话表演录音。每组固定说话人和句子，演绎标签来自数据文件。音高是基频中位数，速度是每秒近似字数。</p><div id="groups"></div>
+<table><thead><tr><th>演绎</th><th>音高 Hz</th><th>速度</th><th>语音模型</th></tr></thead><tbody id="voice"></tbody></table>
+<p>在 84 段录音里，SenseVoice 的标签与演绎标签相符 28 段。14 段悲伤和 14 段恐惧均被标为中性。独立训练的声学分类器命中 33 段。两者都不能判定人的真实感受。引擎只用停顿和相对语速调整交流节奏。</p></section>
+<section><div class="number">03　/　范围</div><h2>一句话能代表一整段对话吗？</h2>
+<p>在 25 组英语求助对话中，同一个分类提示分别读取单句和求助者全部发言，有 9 组预测发生变化。完整发言的预测仅有 9 组和对话标签一致。单句没有独立真值。</p>
+<p>另对 73 条局部表达做探索性对照。第一轮与整段标注一致 9 条，独立复核后为 24 条。整段标签只用于观察差异，不能用这两个数评价单句是否理解正确。</p>
+<p>中文 PsyQA 的 100 条公开样例中，第一阶段完成 99 条，1 条未生成完整结构。这个数字衡量运行情况，不衡量共情质量。</p>
+<details><summary>展开方法与局限</summary><p>对照的语音分类器在另外两名说话人的 516 段录音上训练，训练句和测试句不重合。对话来自 ESConv，中文问题来自 PsyQA 的公开样例。模型仍可能误读反讽、补出未提及的动机，或者给出不合时宜的建议。这里没有临床评估、用户满意度或治疗效果数据。</p></details></section>
+<footer><span>研究原型 · 仅作技术复核</span><a href="https://github.com/WaterWugx/voxtype-understanding-report-v1/releases/download/v1.0/VOXTYPE-Report.html" download>下载独立 HTML ↓</a></footer>
+</main><script>
+const db={"cases":[{"name":"答辩","note":"模型提到了半年，却推断出“期待和现实之间有落差”。前文没有这层意思，这是一次过度推断。","text":"总算结束了。","answer":"你用了‘总算’，说明期待和现实之间有落差，但你没说具体是什么。你准备半年，过程中最紧张或最松懈的一刻是什么？","before":"答辩过了！我准备了整整半年。"},{"name":"离婚","note":"回应接住了十年的时间跨度。追问又把人带回办手续的场景，还需评估当事人是否愿意展开。","text":"总算结束了。","answer":"离婚手续办好了，你终于说出了‘总算结束了’，但十年的生活却像被突然抽走了什么。你记得离婚那天，有什么具体的事或人，让你觉得特别清晰吗？","before":"刚办好离婚手续，十年的生活就这么散了。"},{"name":"群聊","note":"用到了两个小时的前文。把“轻松”说成确定的感受，仍显得武断。","text":"总算结束了。","answer":"你终于熬过了那两个小时，现在感觉轻松了。你当时在群里听到他指责你时，心里是怎样的感觉？","before":"他又在群里当众指责了我两个小时。"},{"name":"只想安静","note":"尊重了不愿提细节的要求，没有继续追问。","text":"刚从医院回来，我不想提细节。就陪我待一会儿。","answer":"你刚从医院回来，现在想安静地待着。"},{"name":"具体请求","note":"给出了沟通方向，但没有按要求直接写一句能照说的话。","text":"室友连续三晚开着灯打游戏，我明天考试。帮我想一句话，别吵起来。","answer":"和室友说说明天考试的事，顺便提一句灯太亮会影响休息。"},{"name":"复杂情绪","note":"识别到开心和失落。模型对哭泣原因的解释没有得到本人确认。","text":"她拿了奖，我给她拍照的时候是真的开心。回家以后却把自己关在厕所哭，我比她多练了两年。","answer":"你为她开心，也为自己感到失落，因为付出没有被看见。你当时具体是想通过拍照表达什么？"}],"audio":[{"name":"句 1 · 说话人 1","rows":[["愤怒",250.51,5.13,"愤怒"],["恐惧",217.63,3.3,"中性"],["高兴",314.4,5.13,"高兴"],["中性",233.93,4.84,"中性"],["悲伤",217.83,3.26,"中性"],["惊讶",294.36,5,"高兴"]]},{"name":"句 1 · 说话人 2","rows":[["愤怒",204.49,5.5,"愤怒"],["恐惧",158.52,3.53,"中性"],["高兴",205.02,4.92,"高兴"],["中性",111.26,4.84,"中性"],["悲伤",122.41,3.77,"中性"],["惊讶",181.23,4.72,"高兴"]]},{"name":"句 2 · 说话人 1","rows":[["愤怒",235.67,5.62,"愤怒"],["恐惧",247.57,4.39,"中性"],["高兴",264.86,4.76,"高兴"],["中性",244.34,4.95,"中性"],["悲伤",247.52,4.31,"中性"],["惊讶",297.02,5.15,"高兴"]]},{"name":"句 2 · 说话人 2","rows":[["愤怒",230.88,5.81,"愤怒"],["恐惧",139.15,4.35,"中性"],["高兴",226.07,5.88,"愤怒"],["中性",104.18,5.75,"中性"],["悲伤",107.39,4.39,"中性"],["惊讶",214.82,5.56,"惊讶"]]}]},el=id=>document.getElementById(id)
+function tabs(id,items,show){
+ const group=el(id)
+ items.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>{for(const a of group.children)a.setAttribute('aria-pressed',String(a===b));show(v)};group.append(b);if(!i)b.click()})
+}
+tabs('choices',db.cases,c=>{
+ const view=el('view');view.replaceChildren()
+ function add(tag,s){let e=document.createElement(tag);e.textContent=s;view.append(e)}
+ if(c.before){add('small','此前用户说');add('p',c.before)}
+ add('small','本轮原话');add('blockquote',c.text);add('small','模型回应');add('p',c.answer)
+ if(c.note){add('small','复核观察');add('p',c.note)}
+})
+tabs('groups',db.audio,g=>{el('voice').replaceChildren();for(const r of g.rows){const tr=el('voice').insertRow();for(const s of r)tr.insertCell().textContent=s}})
+</script></body></html>
